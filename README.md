@@ -31,3 +31,7 @@ Tests refresh the two screenshot files. See [verification notes](ACCEPTANCE.md) 
 ## Source custody
 
 This release is for independent review. The archive includes an adjacent Git bundle. To restore history into a fresh directory use `git clone wayline-v1.bundle wayline-review` and verify `git -C wayline-review describe --tags --exact-match` returns `v1.0.0`. No remote, deployment or package is required. Keep the repository private.
+
+## Local security scan
+
+See [how to run the local security scan](LOCAL_SECURITY_SCAN.md).
