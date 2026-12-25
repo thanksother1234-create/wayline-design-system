@@ -90,9 +90,9 @@
           <li><a href="https://rileygr.dev/">Back to portfolio</a></li>
         </ul>
       </section>
-      <section id="playground">
+      <section id="playground" aria-labelledby="playground-title" tabindex="-1">
         <div class="spread">
-          <h2>Component playground</h2>
+          <h2 id="playground-title">Component playground</h2>
           <div class="switch">
             <button id="preview" aria-pressed="true">
               <i data-icon="eye"></i> Preview</button
@@ -238,7 +238,7 @@
         </article>
       </section>
       <section id="feedback">
-        <h2>Status & feedback</h2>
+        <h2 id="feedback-title" tabindex="-1">Status & feedback</h2>
         <article>
           <div class="flex">
             <span class="badge">Draft</span><span class="badge good">Ready</span
@@ -257,6 +257,7 @@
               </select></label
             >
             <div role="status" id="message"></div>
+            <button type="button" id="retry" hidden>Retry</button>
           </div>
         </article>
       </section>
