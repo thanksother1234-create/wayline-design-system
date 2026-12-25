@@ -264,6 +264,20 @@ h1 {
 .btn:focus-visible {
   outline-color: white;
 }
+.usage ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--wl-5);
+  padding: 0;
+  margin: var(--wl-2) 0 0;
+  list-style: none;
+}
+.usage a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--wl-target);
+  text-decoration: underline;
+}
 h2 {
   font-size: var(--wl-title);
   margin-bottom: 1rem;

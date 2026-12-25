@@ -30,4 +30,10 @@ Tests refresh the two screenshot files. See [verification notes](ACCEPTANCE.md) 
 
 ## Source custody
 
-This release is for independent review. The archive includes an adjacent Git bundle. To restore history into a fresh directory use `git clone wayline-v1.bundle wayline-review` and verify `git -C wayline-review describe --tags --exact-match` returns `v1.0.0`. No remote, deployment or package is required. Keep the repository private.
+Use the [public repository](https://github.com/thanksother1234-create/wayline-design-system) for independent review. Verify that `git rev-parse "v1.0.0^{commit}"` returns `ee58a18cf8495031c3564672a8fd941142025019`. The original review archive can also be restored offline with `git clone wayline-v1.bundle wayline-review`.
+
+## Static showcase candidate
+
+Run `node scripts/build-site.mjs` to stage the public gallery and tokens in `dist/`. The build installs no dependencies. It serves the same v1.0.0 token contract as the local reference. On a Git-backed Vercel deployment with system environment variables enabled, `/release.json` reports the source commit and token version.
+
+For `wayline.rileygr.dev`, Release Operations first verifies that a dedicated static project fits the existing account and plan. Use the reviewed revision for a preview, then confirm the exact revision and approved production deployment before attaching the hostname. Use only the subdomain record Vercel specifies. Verify public HTTPS and the release record before notifying the portfolio maintainer. To roll back, restore the previous verified Wayline deployment. For a first publication, detach the Wayline alias and revert only its DNS record.

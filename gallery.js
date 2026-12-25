@@ -2,6 +2,7 @@ const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
 const icons = {
+  "using-wayline": "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
   download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
   menu: "M3 5h18M3 12h18M3 19h18",
   sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
@@ -23,7 +24,7 @@ const icons = {
   products: "M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5m-10 5v10",
 };
 const groups = {
-  "Start here": ["Overview", "Playground"],
+  "Start here": ["Overview", "Use Wayline", "Playground"],
   Foundations: ["Colors", "Typography", "Spacing & shape"],
   Components: [
     "Buttons & links",
@@ -306,12 +307,22 @@ $("#demo").oninput = (e) => {
   e.target.setAttribute("aria-invalid", invalid);
   $("#help").textContent = invalid ? "Enter a label." : "Label accepted.";
 };
-$("#state").onchange = () =>
-  ($("#message").innerHTML = [
+const listState = $("#state");
+const message = $("#message");
+const retry = $("#retry");
+listState.onchange = () => {
+  message.innerHTML = [
     '<progress aria-label="Loading"></progress> Loading items…',
     "No items yet. Create an item to begin.",
-    "Could not load items. <button onclick=\"document.querySelector('#message').textContent='Sample loaded.'\">Retry</button>",
-  ][$("#state").selectedIndex]);
-$("#state").onchange();
+    "Could not load items.",
+  ][listState.selectedIndex];
+  retry.hidden = listState.value !== "Error";
+};
+retry.onclick = () => {
+  $("#feedback-title").focus();
+  message.textContent = "Sample loaded.";
+  retry.hidden = true;
+};
+listState.onchange();
 applyProduct("portfolio");
 track();
