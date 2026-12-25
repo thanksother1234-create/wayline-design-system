@@ -307,12 +307,22 @@ $("#demo").oninput = (e) => {
   e.target.setAttribute("aria-invalid", invalid);
   $("#help").textContent = invalid ? "Enter a label." : "Label accepted.";
 };
-$("#state").onchange = () =>
-  ($("#message").innerHTML = [
+const listState = $("#state");
+const message = $("#message");
+const retry = $("#retry");
+listState.onchange = () => {
+  message.innerHTML = [
     '<progress aria-label="Loading"></progress> Loading items…',
     "No items yet. Create an item to begin.",
-    "Could not load items. <button onclick=\"document.querySelector('#message').textContent='Sample loaded.'\">Retry</button>",
-  ][$("#state").selectedIndex]);
-$("#state").onchange();
+    "Could not load items.",
+  ][listState.selectedIndex];
+  retry.hidden = listState.value !== "Error";
+};
+retry.onclick = () => {
+  $("#feedback-title").focus();
+  message.textContent = "Sample loaded.";
+  retry.hidden = true;
+};
+listState.onchange();
 applyProduct("portfolio");
 track();
