@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-mode="light" data-product="portfolio">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Wayline · Design system</title>
+  <link rel="icon" href="mark.svg" /><link
+    rel="stylesheet"
+    href="tokens/wayline.css"
+  /><link rel="stylesheet" href="gallery.css" />
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <aside id="sidebar">
+      <a href="#overview" class="logo"
+        ><img src="mark.svg" width="38" alt="" />Wayline</a
+      >
+      <nav aria-label="Reference" id="nav"></nav>
+      <a class="foot" href="tokens/wayline.css" download
+        ><i data-icon="download"></i> Download tokens</a
+      >
+    </aside>
+    <header>
+      <button
+        id="menu"
+        aria-expanded="false"
+        aria-controls="sidebar"
+        aria-label="Navigation"
+      >
+        <i data-icon="menu"></i>
+      </button>
+      <div class="crumb">
+        Design system　/　<strong id="where">Overview</strong>
+      </div>
+      <div class="tools">
+        <label
+          ><span class="dot"></span
+          ><select id="product" aria-label="Product theme">
+            <option value="portfolio">Portfolio</option>
+            <option value="relay">Relay</option>
+            <option value="gridiron">Gridiron</option>
+            <option value="optimizer">Optimizer</option>
+            <option value="atlas">Atlas</option>
+          </select></label
+        >
+        <div class="switch">
+          <button
+            data-mode-btn="light"
+            aria-label="Light theme"
+            aria-pressed="true"
+          >
+            <i data-icon="sun"></i></button
+          ><button
+            data-mode-btn="dark"
+            aria-label="Dark theme"
+            aria-pressed="false"
+          >
+            <i data-icon="moon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section id="overview" class="hero">
+        <svg id="terrain" aria-hidden="true" viewBox="0 0 620 320"></svg>
+        <div class="intro">
+          <small><b></b> DESIGN SYSTEM　 /　 V1.0.0</small>
+          <h1>Wayline</h1>
+          <p>
+            Shared foundations and interactive components<br class="wide" />
+            for five distinct product experiences.
+          </p>
+          <a class="btn" href="#actions"
+            >Browse components <i data-icon="arrow"></i
+          ></a>
+        </div>
+      </section>
+      <section id="playground">
+        <div class="spread">
+          <h2>Component playground</h2>
+          <div class="switch">
+            <button id="preview" aria-pressed="true">
+              <i data-icon="eye"></i> Preview</button
+            ><button id="source" aria-pressed="false">
+              <i data-icon="code"></i> HTML
+            </button>
+          </div>
+        </div>
+        <div class="pair" id="sample">
+          <article>
+            <h3 id="formTitle">Project settings</h3>
+            <form>
+              <label for="name" id="field">Project name</label
+              ><input
+                required
+                pattern=".*\S.*"
+                maxlength="50"
+                id="name"
+                value="Engineering Lab"
+              />
+              <label for="status">Status</label
+              ><select id="status">
+                <option>In progress</option>
+                <option>Ready</option>
+                <option>Draft</option>
+              </select>
+              <div class="flex">
+                <button class="primary">
+                  <i data-icon="check"></i> Apply changes</button
+                ><button type="reset">Reset</button>
+              </div>
+            </form>
+          </article>
+          <article>
+            <div class="spread">
+              <h3 id="queue">Projects</h3>
+              <button
+                id="filters"
+                aria-label="Filter list"
+                title="Filter list"
+                popovertarget="filter"
+              >
+                <i data-icon="filter"></i>
+              </button>
+            </div>
+            <div popover id="filter">
+              <label
+                >Show status<select id="choice">
+                  <option>All</option>
+                  <option>Ready</option>
+                  <option>In progress</option>
+                  <option>Draft</option>
+                </select></label
+              ><button popovertarget="filter">Done</button>
+            </div>
+            <table aria-labelledby="queue">
+              <thead>
+                <tr>
+                  <th id="column">Name</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="none" hidden>No matching items. Try another filter.</p>
+          </article>
+        </div>
+        <pre hidden id="html" tabindex="0" aria-label="Playground markup"></pre>
+        <p class="hint">
+          Local sample only. Change the product above to compare typography,
+          spacing and color.
+        </p>
+      </section>
+      <section id="colors">
+        <h2>Color tokens</h2>
+        <p>Select a swatch to copy its CSS variable.</p>
+        <div id="palette"></div>
+      </section>
+      <section id="type">
+        <h2>Typography</h2>
+        <article id="scale"></article>
+      </section>
+      <section id="space">
+        <h2>Spacing & shape</h2>
+        <article>
+          <div id="bars"></div>
+          <p>
+            Use 8px corners on controls, 16px on panels and full rounding on
+            badges. Reserve shadows for floating surfaces.
+          </p>
+        </article>
+      </section>
+      <section id="actions">
+        <h2>Buttons & links</h2>
+        <article>
+          <div class="flex">
+            <button class="primary" id="open">Open dialog</button
+            ><button id="notify">Show toast</button
+            ><button disabled>Disabled</button
+            ><a href="#playground">Return to playground</a>
+          </div>
+          <p>
+            Use one primary action per task. Tab through controls to inspect
+            focus. Links move to a destination.
+          </p>
+        </article>
+      </section>
+      <section id="fields">
+        <h2>Form controls</h2>
+        <article>
+          <label for="demo">Display label</label
+          ><input
+            id="demo"
+            aria-describedby="help"
+            aria-invalid="true"
+            required
+          /><small id="help">Enter a label.</small>
+          <label for="locked">Access</label
+          ><select id="locked" disabled>
+            <option>Read only</option>
+          </select>
+          <p>
+            Keep labels visible. Pair validation messages with the field and
+            preserve the entered value.
+          </p>
+        </article>
+      </section>
+      <section id="navigation">
+        <h2>Navigation</h2>
+        <article>
+          <nav class="spread" aria-label="Sample project navigation">
+            <a href="#overview">← Back to portfolio</a>
+            <details>
+              <summary>Explore projects</summary>
+              <div id="dest"></div>
+            </details>
+          </nav>
+          <p>
+            These links preview local contexts. Keep the portfolio return
+            separate from product navigation. Omit the current project and
+            unavailable destinations.
+          </p>
+        </article>
+      </section>
+      <section id="feedback">
+        <h2>Status & feedback</h2>
+        <article>
+          <div class="flex">
+            <span class="badge">Draft</span><span class="badge good">Ready</span
+            ><span class="badge warn">In progress</span
+            ><span class="badge bad">Failed</span>
+          </div>
+          <p class="alert">
+            Review needed. Check the selected filters before continuing.
+          </p>
+          <div class="flex">
+            <label
+              >List state<select id="state">
+                <option>Loading</option>
+                <option>Empty</option>
+                <option>Error</option>
+              </select></label
+            >
+            <div role="status" id="message"></div>
+          </div>
+        </article>
+      </section>
+      <section id="products">
+        <h2>Product themes</h2>
+        <div class="pair" id="themes"></div>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <h2 id="title">Preview dialog</h2>
+      <p>Press Escape or close to return to the trigger.</p>
+      <form method="dialog">
+        <button class="primary" autofocus>Close</button>
+      </form>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script src="gallery.js"></script>
+  </body>
+</html>
