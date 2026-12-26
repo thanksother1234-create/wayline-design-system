@@ -10,13 +10,13 @@ The portable release is the CSS token contract in [Wayline v1.0.0](https://githu
 | Relay | Switchboard | Awaiting inventory after release commitments. Check filters, status, dense rows, detail dismissal and responsive cards. |
 | Gridiron | Huddle | Actions and labeled fields, modal and disclosure, notices and retry/offline view states, compact panels and text badges. [Inventory](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077395514) |
 | Atlas | Beacon | Route filter buttons, navigation disclosure, mobile drawer focus, metadata badges and editorial surfaces. [Inventory](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077405411) |
-| Optimizer | Forge | Awaiting inventory after release commitments. Check validation, comparison tables and loading, empty and error states. |
+| Optimizer | Forge | Native actions and fields, dialog and disclosure, badges and async notices, panel shells and comparison values. Custom selection has higher migration cost. [Inventory](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8080612564) |
 
-The submitted inventories report recurrence and estimated migration cost. Exact consumer revisions and reproducible accessibility and responsive evidence are still needed before implementation. For each candidate, record its reviewed version, variants, dependencies, duplication, migration cost, keyboard and screen-reader behavior, responsive evidence and domain exceptions. Use synthetic examples and generic summaries in this public repository. HomeVo is outside the audit.
+The submitted inventories report recurrence and estimated migration cost. Forge recorded revision `535a7a5`, dark-mode Chromium coverage from 320 to 1366 px and six clean axe scans across empty, populated and dialog states. Light theme and manual screen-reader checks remain open for that inventory. For each candidate, record its reviewed version, variants, dependencies, duplication, migration cost, keyboard and screen-reader behavior, responsive evidence and domain exceptions. Use synthetic examples and generic summaries in this public repository. HomeVo is outside the audit.
 
 ## Proposed release sequence
 
-Rank candidates by recurrence first, then maintenance value, portability and migration cost. The first three app inventories support reviewing native actions and labeled fields first. [Gauge’s provisional ranking](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077453016) also separates disclosure from modal behavior and passive badges from live feedback. Confirm the ranking when Relay and Optimizer report. Each component and each consumer migration gets its own review.
+Rank candidates by recurrence first, then maintenance value, portability and migration cost. The four app inventories support reviewing native actions and labeled fields first. [Gauge’s provisional ranking](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077453016) also separates disclosure from modal behavior and passive badges from live feedback. Confirm the ranking when Relay reports. Each component and each consumer migration gets its own review.
 
 | Rank | Earliest target | Candidate and token mapping | Cost hypothesis |
 | --- | --- | --- | --- |
@@ -25,6 +25,8 @@ Rank candidates by recurrence first, then maintenance value, portability and mig
 | 3 | 1.2 | Modal dialog shell. Use focus ring, scrim, shadow and panel. | Medium where modal implementations and focus restoration differ |
 | 4 | 1.2 | Passive status labels and live feedback as separate patterns. Use success, warning, danger, info, paper and text. | Low for labels, medium for announcement timing and recovery |
 | 5 | After inventory | Cards, tables and navigation compositions. Use paper, soft, border, row and spacing. | Medium to high where routing, layout and responsive semantics differ |
+
+Forge’s inventory also supports a later review of a panel shell and a labeled before/after comparison recipe. Confirm a second consumer before publishing these patterns. Leave custom selectors, calculated values and ranking behavior in the consumer until a portable contract has evidence.
 
 ### Actions and fields
 
