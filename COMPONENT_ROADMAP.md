@@ -1,41 +1,50 @@
 # Reusable component audit
 
-The released baseline is [Wayline v1.0.0](https://github.com/thanksother1234-create/wayline-design-system/tree/v1.0.0). It supplies a CSS token contract and reference examples. This roadmap proposes candidates for future releases. Compass will confirm the ranking with consumer evidence after each team’s existing release commitments clear.
+The portable release is the CSS token contract in [Wayline v1.0.0](https://github.com/thanksother1234-create/wayline-design-system/tree/v1.0.0). The [published showcase](https://wayline.rileygr.dev/) at revision [`c434707`](https://github.com/thanksother1234-create/wayline-design-system/commit/c4347075c4647827b5b7199fe59ff24a76c2f571) illustrates the patterns below and includes the Retry focus fix. The shared primitives and version targets in this roadmap are proposals.
 
 ## Consumer inventory
 
-| Consumer | Audit coordination | Inspect after release commitments |
+| Consumer | Audit coordination | Inventory |
 | --- | --- | --- |
-| Portfolio | Beacon | Project cards, link actions, filter and empty states at the pilot surface |
-| Relay | Switchboard | Status labels, filters, dense rows, detail dismissal and responsive cards |
-| Gridiron | Huddle | Touch actions, invited and signed-in controls using fixtures, dense board and card patterns |
-| Atlas | Beacon | Editorial cards, legend and route navigation, keyboard disclosure behavior |
-| Optimizer | Forge | Validation, comparison tables and loading, empty and error states |
+| Portfolio | Beacon | CTAs and Lab controls, independent disclosure, image-viewer dialog, project statuses and editorial cards. [Inventory](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077405411) |
+| Relay | Switchboard | Awaiting inventory after release commitments. Check filters, status, dense rows, detail dismissal and responsive cards. |
+| Gridiron | Huddle | Actions and labeled fields, modal and disclosure, notices and retry/offline view states, compact panels and text badges. [Inventory](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077395514) |
+| Atlas | Beacon | Route filter buttons, navigation disclosure, mobile drawer focus, metadata badges and editorial surfaces. [Inventory](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077405411) |
+| Optimizer | Forge | Awaiting inventory after release commitments. Check validation, comparison tables and loading, empty and error states. |
 
-For each finding, report the reviewed version, a generic pattern name, recurrence, current variants, keyboard and screen-reader behavior, responsive evidence, dependencies, duplication and migration cost. Record missing coverage and domain exceptions. Use synthetic examples and generic summaries in this public repository. HomeVo is outside the audit.
+The submitted inventories report recurrence and estimated migration cost. Exact consumer revisions and reproducible accessibility and responsive evidence are still needed before implementation. For each candidate, record its reviewed version, variants, dependencies, duplication, migration cost, keyboard and screen-reader behavior, responsive evidence and domain exceptions. Use synthetic examples and generic summaries in this public repository. HomeVo is outside the audit.
 
 ## Proposed release sequence
 
-Rank candidates by recurrence first, then maintenance value, portability and migration cost. The ranking below is provisional. Each component and each consumer migration gets its own review.
+Rank candidates by recurrence first, then maintenance value, portability and migration cost. The first three app inventories support reviewing native actions and labeled fields first. [Gauge’s provisional ranking](https://github.com/thanksother1234-create/wayline-design-system/issues/1#issuecomment-8077453016) also separates disclosure from modal behavior and passive badges from live feedback. Confirm the ranking when Relay and Optimizer report. Each component and each consumer migration gets its own review.
 
 | Rank | Earliest target | Candidate and token mapping | Cost hypothesis |
 | --- | --- | --- | --- |
-| 1 | 1.1 | Actions and fields. Use accent/on-accent, control, focus ring, target and radius. | Low for native markup already using local aliases |
-| 2 | 1.1 | Status and feedback. Use success, warning, danger, info, surface and text tokens. | Low for passive labels, medium for announcement timing |
-| 3 | 1.2 | Disclosure and dialog. Use focus ring, scrim, shadow and panel tokens. | Medium where apps manage focus restoration |
-| 4 | 1.2 | Cards, tables and navigation. Use paper, soft, border, row and spacing tokens. | Medium to high when routing, filtering or layouts differ |
+| 1 | 1.1 | Native actions and labeled fields in separate proposals. Use accent/on-accent, control, focus ring, target and radius. | Low where native markup already uses local aliases |
+| 2 | 1.2 | Disclosure. Use focus ring, target and spacing for native summary and ordinary links. | Low to medium where consumers share native behavior |
+| 3 | 1.2 | Modal dialog shell. Use focus ring, scrim, shadow and panel. | Medium where modal implementations and focus restoration differ |
+| 4 | 1.2 | Passive status labels and live feedback as separate patterns. Use success, warning, danger, info, paper and text. | Low for labels, medium for announcement timing and recovery |
+| 5 | After inventory | Cards, tables and navigation compositions. Use paper, soft, border, row and spacing. | Medium to high where routing, layout and responsive semantics differ |
 
 ### Actions and fields
 
-Propose a native button with primary and secondary appearances, and an anchor for navigation. A label and input compose with optional help and error text. Examples include a primary submit action with a secondary reset, and a required field with inline validation. Keep disabled semantics native, retain input on validation errors, link error text programmatically and let Enter submit. Check visible focus, 44 px action targets, wrapping at 320 px, dark/light contrast and keyboard activation.
+Start with an actions proposal using a native button and a navigation anchor. Compare primary, secondary, quiet and named icon appearances across enabled, disabled, pending and selected states before choosing an API. Keep selection and async behavior under consumer control. In a separate field proposal, compose a label and native control with optional linked help and error text. Verify native submission and retain input on validation errors. Test keyboard activation, visible focus, 44 px targets, 320 px wrapping, 200% zoom, forced colors and both themes.
+
+### Disclosure
+
+Use native details and summary for inline disclosure. Keep trigger text, content and destinations under consumer control. Test Enter and Space, ordinary Tab order, Escape and focus return where disclosure acts as navigation, and focus at an activated fragment destination.
+
+### Modal dialog
+
+Start with a named native modal for a blocking task. Document the title, optional description, close action, initial focus, Escape, focus containment, return to trigger and narrow-screen overflow. Keep image paging, placement variants and domain controls in consumer compositions until recurrence is established.
 
 ### Status and feedback
 
-Propose passive status labels with a visible text value and neutral, info, success, warning and danger appearances. Provide separate patterns for loading text, empty guidance and retryable errors. A filter showing no results can offer a reset. A failed load can offer a retry button without moving focus. Verify accessible names, announcement timing, muted and forced-color readability, wrapping, and that color can be removed without losing meaning.
+Propose passive status labels with visible text and neutral, info, success, warning and danger appearances. Document separate patterns for polite live feedback, loading, empty guidance and retryable errors. A filter showing no results can offer a reset. Keep async work and recovery policy in the consumer.
 
-### Disclosure and dialog
+Preserve focus while Retry remains available. If recovery removes a focused Retry control, deliberately focus the recovered content or a useful control in the recovered flow. If the user has already moved focus, leave it there. Keep routine confirmation polite and verify the active element and next Tab. In the published showcase, Retry focuses the Status & feedback heading, announces “Sample loaded.” through the status region, and the next Tab reaches List state. [Independent keyboard verification](https://github.com/thanksother1234-create/wayline-design-system/pull/5#issuecomment-8078607352)
 
-Start with native details and summary for inline disclosure and a named modal dialog for blocking interaction. A disclosure can show related actions, and a dialog can confirm a consequential action. Document initial focus, Escape, focus containment, return to trigger and narrow-screen overflow. Defer shared table-to-card conversion and navigation until the audit shows which semantics can stay stable across consumers.
+Verify names, announcement timing, forced colors, text wrapping and equivalent status meaning without color.
 
 ## Contribute and consume
 

@@ -54,9 +54,39 @@ with sync_playwright() as pw:
     assert page.is_visible("#html") and not page.is_visible("#sample")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click("#preview")
-    page.select_option("#state", "Error")
-    page.click("#message button")
-    assert page.inner_text("#message") == "Sample loaded."
+    for width in [390, 1400]:
+        page.set_viewport_size({"width": width, "height": 800})
+        page.select_option("#state", "Error")
+        page.focus("#state")
+        page.keyboard.press("Tab")
+        assert page.locator("#retry:focus").count() == 1
+        page.keyboard.press("Enter")
+        assert page.locator("#feedback-title:focus-visible").count() == 1
+        assert page.inner_text("#message[role=status]") == "Sample loaded."
+        assert not page.is_visible("#retry")
+        page.keyboard.press("Tab")
+        assert page.locator("#state:focus").count() == 1
+
+        page.focus("#navigation summary")
+        page.keyboard.press("Enter")
+        page.keyboard.press("Tab")
+        assert page.locator("#dest a:focus").count() == 1
+        page.keyboard.press("Enter")
+        assert page.url.endswith("#playground")
+        assert not page.locator("#navigation details[open]").count()
+        assert page.locator("#playground:focus-visible").count() == 1
+        page.keyboard.press("Tab")
+        assert page.locator("#preview:focus").count() == 1
+
+    page.set_viewport_size({"width": 390, "height": 800})
+    page.focus("#menu")
+    page.keyboard.press("Enter")
+    page.focus('aside a[href="#playground"]')
+    page.keyboard.press("Enter")
+    assert page.get_attribute("#menu", "aria-expanded") == "false"
+    assert page.locator("#playground:focus-visible").count() == 1
+    page.keyboard.press("Tab")
+    assert page.locator("#preview:focus").count() == 1
     assert not errors, errors
     print("Interaction checks passed")
     browser.close()
